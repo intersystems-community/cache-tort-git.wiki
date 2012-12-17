@@ -1,6 +1,6 @@
 # Сaché Git
 
-Caché Git - Source Version Control plug-in for Caché Studio. Caché Git allows working with git-repos straight from Caché Studio.
+Caché Git -- Source Version Control plug-in for Caché Studio. Caché Git allows working with git-repos straight from Caché Studio.
 
 ## Features
 Caché Git provides interface from Caché Studio to TortoiseGit. Caché Git supports one repository for each Caché namespace. User chooses files to include in version control.
@@ -55,10 +55,10 @@ Instead of your-git-server, your-git-login and your-git-password write actual va
 50. Select Commit
 60. Select Push from Caché Studio menu or immediately after Commit.
 
-###Структура глобала
-Данные, используемые Caché-Git хранятся в глобале, чьё имя определяется параметром Storage класса %SourceControl.Git.Utils. По умолчанию значение этого параметра — ^Git.
-Параметры — путь к tortoiseproc.exe и временная папка по умолчанию хранятся в системной области (%SYS) в переменных ^Git("%gitBinPath") и ^Git("%defaultTemp") соответственно.
+###Global's structure
+Data used by Caché-Git is stored in global which name is defined by Storage parameter of %SourceControl.Git.Utils class. Its value by default — ^Git.
+Options (path to tortoiseproc.exe and temp folder) are stored in %SYS namespace in nodes ^Git("%gitBinPath") and ^Git("%defaultTemp").
 
-В узле ^Git(“items”) хранятся элементы проекта, которые находятся в Git.
+In ^Git(“items”) node namespace elements are stored that traced by Caché-Git.
 
-В узле ^Git(“TSH”) хранятся временные метки последней синхронизации рутины с диском.
+In ^Git(“TSH”) node timestamps of last synchronization for each routine are stored.
