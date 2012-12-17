@@ -8,51 +8,52 @@ Caché Git provides interface from Caché Studio to TortoiseGit. Caché Git supp
 ## Requirements
 You should install TorgoiseGit first (http://code.google.com/p/tortoisegit/) and then msysgit (http://msysgit.github.com/).
 
-## Setup in Caché:
-10. Enable write in CACHELIB namespace, это нужно для импорта csp-страницы с настройками.
-20. Импортируйте проект в %SYS. Больше запись в CACHELIB не понадобится
-30. В портале управления системой настройте контроль версий для нужных областей. Класс — %SourceControl.Git
+## Installation in Caché:
+10. Enable write-access to CACHELIB namespace, it is required for csp-page with settings import.
+20. Import project in %SYS. Now you can disable write-access to CACHELIB.
+30. Select Version Control Class in Portal Management System. You should select %SourceControl.Git class.
 
-## Как настроить
-Выберите меню «Система контроля версий > Настройки»
+## Setup
+Choose menu « Source Control > Cache-Git Settings»
 
-10. Укажите путь к файлу tortoiseproc.exe
-20. Укажите временную папку (обычно — c:\temp) для работы модуля. ВНИМАНИЕ! В ней не должно быть НИЧЕГО ЦЕННОГО. В этой папке будут созданы подпапки для областей Caché, в каждой из них в свою очередь будут папки для проектов.
-  * Чтобы не вводить пароли каждый раз создайте в папке, которую вы указали как временную, файл _netrc и добавьте в него строку machine сервер-git login ваш-логин password ваш-пароль
+10. Enter full path to tortoiseproc.exe
+20. Enter temp folder (c:\temp usually). ATTENTION! This folder shouldn't contain anything valuable. There will be created subfolders for each Cache namespace.
+  * If you don't want to enter you credentials every time you use git create in temp folder file _netrc and add string `machine your-git-server login your-git-login password your-git-password`.
+Instead of your-git-server, your-git-login and your-git-password write actual values.
 
 
-##Как работать
-###Как начать работать
-5.  В меню Tortoise Git Settings укажите настройки Git (например, Proxy). Эти настройки будут сохранены в папке, которую вы указали как временную.
-10. Выберите меню Create Repo, нажмите OK. И ещё раз.
-20. Меню приобрело полный вид.
-30. Теперь в контекстном меню для файлов появился пункт «Git -> Add to Source Control»
-40. Выберите элементы, которые бы вы хотели добавить в Git. Эти программы, классы, csp-страницы и т.д. выгружаются на диск и автоматически синхронизируются с ним при загрузке / сохранении.
-60. Выберите меню Commit.
-70. Выделите все файлы, щёлкните на них правой кнопкой и выберите «Add»
-80. Напишите комментарий, нажмите Commit
-90. Сразу же можно отправить изменения на сервер
-  * Для этого нажмите Push
-  * По кнопке Manage укажите сервер Git
-  * Например:
+##How to work with plug-in
+###How to start
+5.  Select menu Tortoise Git Settings and set up options for Git (e.g. Proxy). This options are stored in folder that you chose as temp.
+10. Chose menu Create Repo. Press OK. One more time.
+20. Now menu has full view.
+30. A new menu item appears in context menu — "Git -> Add to Source Control".
+40. Chose elements you want to add to Git. These programs, classes, csp-pages etc. are exported to hdd-folder and automatically synchronized with it every time when you open or save them in Studio.
+60. Chose menu Commit.
+70. Select all files, right-click on them and choose "Add".
+80. Write comment and press "Commit"
+90. Now you can immediately push changes to server
+  * You should press Push
+  * Then click Manage button and specify git-server
+  * For example:
   * Remote: assembla
   * URL: http://git.assembla.com/demobld.git
-  * Выберите только что созданный сервер
-  * Нажмите OK
+  * Choose the server you have just specified.
+  * Press OK
 
-###Как подключиться к существующему проекту
-10. Выберите меню Clone.
-20. В появившемся окне TortoiseGit добавляет имя репозитория к папке. Удалите его (Вместо c:\temp\git\user\reponame оставьте c:\temp\git\user)
-30. Изменения автоматически загрузятся в Caché
+###How to join existing repository
+10. Chose menu Clone
+20. In appeared window TortoiseGit adds repository name to folder. You should delete it (Write c:\temp\git\user instead of c:\temp\git\user\reponame)
+30. Changed will be imported into Caché automatically.
 
-###Рабочий цикл
-10. Выполните Pull.
-20. Разберите конфликты в TortoiseGit, если есть
-30. [Необязательно] Чтобы принудительно загрузить изменения с диска в Caché выберите меню Import All.
-40. Выполните изменения в Caché Studio.
-45. [Необязательно] Чтобы принудительно выгрузить изменения с диска в Caché выберите меню Import All.
-50. Выберите Commit
-60. Выберите Push или из меню Caché Studio или сразу после Commit.
+###Work Cycle
+10. Choose menu item Pull.
+20. Resolve conflicts in TortoiseGit if any.
+30. [Optional] Select menu Import All if you want to force-load changes from temp folder to Caché.
+40. Dow some changes in Caché Studio.
+45. [Optional] Select menu Export All if you want to force-unload changes to temp folder from Caché.
+50. Select Commit
+60. Select Push from Caché Studio menu or immediately after Commit.
 
 ###Структура глобала
 Данные, используемые Caché-Git хранятся в глобале, чьё имя определяется параметром Storage класса %SourceControl.Git.Utils. По умолчанию значение этого параметра — ^Git.
