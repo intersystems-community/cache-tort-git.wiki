@@ -44,12 +44,12 @@ Instead of your-git-server, your-git-login and your-git-password write actual va
 ###How to join existing repository
 10. Chose menu Clone
 20. In appeared window TortoiseGit adds repository name to folder. You should delete it (Write c:\temp\git\user instead of c:\temp\git\user\reponame)
-30. Changed will be imported into Caché automatically.
+30. Select menu Import All to load changes from temp folder to Caché.
 
 ###Work Cycle
 10. Choose menu item Pull.
 20. Resolve conflicts in TortoiseGit if any.
-30. [Optional] Select menu Import All if you want to force-load changes from temp folder to Caché.
+30. Select menu Import All to load changes from temp folder to Caché.
 40. Dow some changes in Caché Studio.
 45. [Optional] Select menu Export All if you want to force-unload changes to temp folder from Caché.
 50. Select Commit
