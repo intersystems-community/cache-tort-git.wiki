@@ -6,7 +6,7 @@ Caché Git -- Source Version Control plug-in for Caché Studio. Caché Git allow
 Caché Git provides interface from Caché Studio to TortoiseGit. Caché Git supports one repository for each Caché namespace. User chooses files to include in version control.
 
 ## Requirements
-You should install TorgoiseGit first (http://code.google.com/p/tortoisegit/) and then msysgit (http://msysgit.github.com/).
+You should install TorgoiseGit first (http://code.google.com/p/tortoisegit/). Then msysgit (http://msysgit.github.com/). Choose "Run Git from the Windows Command Prompt" option when installing.
 
 ## Installation in Caché:
 10. Enable write-access to CACHELIB namespace, it is required for csp-page with settings import.
