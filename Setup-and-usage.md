@@ -14,7 +14,7 @@ You should install TorgoiseGit first (http://code.google.com/p/tortoisegit/). Th
 30. Select Version Control Class in Portal Management System. You should select %SourceControl.Git class.
 
 ## Setup
-Choose menu « Source Control > Cache-Git Settings»
+Choose menu "Source Control > Settings"
 
 10. Enter full path to tortoiseproc.exe
 20. Enter temp folder (c:\temp usually). ATTENTION! This folder shouldn't contain anything valuable. There will be created subfolders for each Cache namespace.
